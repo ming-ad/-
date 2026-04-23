@@ -24,15 +24,9 @@
       />
 
       <van-field
-        v-model="employeeData.department"
-        label="部门"
-        placeholder="请输入部门"
-      />
-
-      <van-field
         v-model="employeeData.active"
         label="状态"
-        placeholder="是否在职"
+        placeholder="是否上线"
         type="switch"
         :active-value="true"
         :inactive-value="false"
@@ -72,7 +66,6 @@ const employeeStore = useEmployeeStore()
 const employeeData = ref({
   name: '',
   email: '',
-  department: '',
   active: true,
   learningProgress: 0
 })

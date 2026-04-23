@@ -1,98 +1,76 @@
 <template>
   <div class="employee-stats">
-    <van-nav-bar
-      title="员工统计"
-      left-text="返回"
-      left-arrow
-      @click-left="handleBack"
-    />
+    <!-- 高亮通栏顶导航 -->
+    <div class="top-nav">
+      <van-nav-bar
+        title="员工统计"
+        left-text="返回"
+        left-arrow
+        @click-left="handleBack"
+        background="transparent"
+        fixed
+        placeholder
+      />
+    </div>
 
     <!-- 统计卡片 -->
-    <div class="stats-cards">
-      <van-card
-        title="总员工数"
-        :desc="employeeStore.stats?.totalEmployees || 0"
-        class="stat-card"
-      >
-        <template #icon>
-          <van-icon name="people-o" size="24px" />
-        </template>
-      </van-card>
+    <div class="stats-section">
+      <div class="stats-cards">
+        <van-card
+          title="总员工数"
+          :desc="employeeStore.stats?.totalEmployees || 0"
+          class="stat-card"
+        >
+          <template #icon>
+            <van-icon name="people-o" size="24px" />
+          </template>
+        </van-card>
 
-      <van-card
-        title="在职员工"
-        :desc="employeeStore.stats?.activeEmployees || 0"
-        class="stat-card"
-      >
-        <template #icon>
-          <van-icon name="checked" size="24px" />
-        </template>
-      </van-card>
+        <van-card
+          title="上线员工"
+          :desc="employeeStore.stats?.activeEmployees || 0"
+          class="stat-card"
+        >
+          <template #icon>
+            <van-icon name="checked" size="24px" />
+          </template>
+        </van-card>
 
-      <van-card
-        title="离职员工"
-        :desc="(employeeStore.stats?.totalEmployees - employeeStore.stats?.activeEmployees) || 0"
-        class="stat-card"
-      >
-        <template #icon>
-          <van-icon name="cross" size="24px" />
-        </template>
-      </van-card>
+        <van-card
+          title="下线员工"
+          :desc="(employeeStore.stats?.totalEmployees - employeeStore.stats?.activeEmployees) || 0"
+          class="stat-card"
+        >
+          <template #icon>
+            <van-icon name="cross" size="24px" />
+          </template>
+        </van-card>
 
-      <van-card
-        title="在职率"
-        :desc="`${Math.round(employeeStore.stats?.activeRate * 100) || 0}%`"
-        class="stat-card"
-      >
-        <template #icon>
-          <van-icon name="stats-o" size="24px" />
-        </template>
-      </van-card>
+        <van-card
+          title="上线率"
+          :desc="`${Math.round(employeeStore.stats?.activeRate * 100) || 0}%`"
+          class="stat-card"
+        >
+          <template #icon>
+            <van-icon name="stats-o" size="24px" />
+          </template>
+        </van-card>
+      </div>
     </div>
 
-    <!-- 部门统计 -->
-    <div class="department-stats">
-      <van-cell-group inset>
-        <van-cell title="部门分布" />
-        <van-cell
-          v-for="(count, department) in employeeStore.departmentStats"
-          :key="department"
-          :title="department"
-          :label="`${count}人`"
-        />
-      </van-cell-group>
-    </div>
-
-    <!-- 底部导航 -->
-    <van-tabbar v-model="activeTab" fixed>
-      <van-tabbar-item to="/employees" icon="people-o">
-        员工管理
-      </van-tabbar-item>
-      <van-tabbar-item to="/courses" icon="books-o">
-        课程管理
-      </van-tabbar-item>
-      <van-tabbar-item to="/stats/employees" icon="stats-o">
-        数据统计
-      </van-tabbar-item>
-      <van-tabbar-item to="/rank/employees" icon="rank-o">
-        排行榜
-      </van-tabbar-item>
-    </van-tabbar>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { useEmployeeStore } from '../../stores/employee'
 
 const router = useRouter()
 const employeeStore = useEmployeeStore()
-const activeTab = ref(2)
 
 onMounted(() => {
   employeeStore.fetchEmployeeStats()
-  employeeStore.fetchDepartmentStats()
 })
 
 const handleBack = () => {
@@ -103,24 +81,61 @@ const handleBack = () => {
 <style scoped>
 .employee-stats {
   min-height: 100vh;
-  background-color: #f5f5f5;
-  padding-bottom: 60px;
+  background-color: #f8f9fa;
+  padding-top: 44px; /* 为导航栏预留空间 */
+  padding-bottom: 20px;
+}
+
+/* 高亮通栏顶导航 */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 统计卡片区域 */
+.stats-section {
+  padding: 16px;
 }
 
 .stats-cards {
-  padding: 10px;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
+  gap: 12px;
 }
 
+/* 白色圆角卡片布局 */
 .stat-card {
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.stat-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* 部门统计区域 */
+.department-section {
+  padding: 0 16px 20px;
+}
+
+.card-item {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
 }
 
 .department-stats {
-  padding: 10px;
-  margin-top: 10px;
+  background-color: #fff;
+  border-radius: 12px;
 }
 </style>

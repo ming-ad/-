@@ -17,6 +17,7 @@ api.interceptors.request.use(
 api.interceptors.response.use(
   response => {
     console.log('响应拦截:', response)
+    // 直接返回完整响应，不直接返回 response.data
     return response
   },
   error => {

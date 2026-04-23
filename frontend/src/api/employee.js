@@ -40,7 +40,3 @@ export const getEmployeeRankings = () => {
   return api.get('/employees/rankings')
 }
 
-// 获取部门统计数据
-export const getDepartmentStats = () => {
-  return api.get('/employees/department-stats')
-}

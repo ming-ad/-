@@ -17,14 +17,13 @@
       <van-cell-group inset>
         <van-cell title="姓名" :value="employeeStore.currentEmployee.name" />
         <van-cell title="邮箱" :value="employeeStore.currentEmployee.email" />
-        <van-cell title="部门" :value="employeeStore.currentEmployee.department" />
         <van-cell
           title="状态"
-          :value="employeeStore.currentEmployee.active ? '在职' : '离职'"
+          :value="employeeStore.currentEmployee.active ? '上线' : '下线'"
         >
           <template #icon>
             <van-tag :type="employeeStore.currentEmployee.active ? 'success' : 'default'">
-              {{ employeeStore.currentEmployee.active ? '在职' : '离职' }}
+              {{ employeeStore.currentEmployee.active ? '上线' : '下线' }}
             </van-tag>
           </template>
         </van-cell>

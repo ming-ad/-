@@ -3,31 +3,31 @@ import { createRouter, createWebHistory } from 'vue-router'
 const routes = [
   {
     path: '/',
-    redirect: '/employees'
+    redirect: '/master'
   },
   {
-    path: '/employees',
-    name: 'EmployeeList',
+    path: '/master',
+    name: 'MasterList',
     component: () => import('../views/Employee/List.vue'),
-    meta: { title: '员工管理' }
+    meta: { title: '学员管理' }
   },
   {
-    path: '/employees/:id',
-    name: 'EmployeeDetail',
+    path: '/master/:id',
+    name: 'MasterDetail',
     component: () => import('../views/Employee/Detail.vue'),
-    meta: { title: '员工详情' }
+    meta: { title: '学员详情' }
   },
   {
-    path: '/employees/add',
-    name: 'EmployeeAdd',
+    path: '/master/add',
+    name: 'MasterAdd',
     component: () => import('../views/Employee/Add.vue'),
-    meta: { title: '添加员工' }
+    meta: { title: '添加学员' }
   },
   {
-    path: '/employees/edit/:id',
-    name: 'EmployeeEdit',
+    path: '/master/edit/:id',
+    name: 'MasterEdit',
     component: () => import('../views/Employee/Edit.vue'),
-    meta: { title: '编辑员工' }
+    meta: { title: '编辑学员' }
   },
   {
     path: '/courses',
@@ -63,13 +63,90 @@ const routes = [
     path: '/stats/courses',
     name: 'CourseStats',
     component: () => import('../views/Stats/CourseStats.vue'),
-    meta: { title: '课程统计' }
+    meta: { title: '课程看板' }
   },
   {
     path: '/rank/employees',
     name: 'EmployeeRank',
     component: () => import('../views/Rank/EmployeeRank.vue'),
     meta: { title: '学习排行榜' }
+  },
+  // 员工端路由
+  {
+    path: '/employee',
+    redirect: '/employee/home'
+  },
+  {
+    path: '/employee/home',
+    name: 'EmployeeHome',
+    component: () => import('../views/Employee/EmployeeHome.vue'),
+    meta: { title: '学习平台' }
+  },
+  {
+    path: '/employee/courses',
+    name: 'EmployeeCourses',
+    component: () => import('../views/Employee/EmployeeCourses.vue'),
+    meta: { title: '我的课程' }
+  },
+  {
+    path: '/employee/courses/:id',
+    name: 'EmployeeCourseDetail',
+    component: () => import('../views/Employee/EmployeeCourseDetail.vue'),
+    meta: { title: '课程详情' }
+  },
+  {
+    path: '/employee/map',
+    name: 'EmployeeLearningMap',
+    component: () => import('../views/Employee/EmployeeLearningMap.vue'),
+    meta: { title: '学习地图' }
+  },
+  {
+    path: '/employee/profile',
+    name: 'EmployeeProfile',
+    component: () => import('../views/Employee/EmployeeProfile.vue'),
+    meta: { title: '我的' }
+  },
+  {
+    path: '/employee/edit-profile',
+    name: 'EmployeeEditProfile',
+    component: () => import('../views/Employee/EmployeeEditProfile.vue'),
+    meta: { title: '编辑资料' }
+  },
+  {
+    path: '/employee/learning-records',
+    name: 'EmployeeLearningRecords',
+    component: () => import('../views/Employee/EmployeeLearningRecords.vue'),
+    meta: { title: '学习记录' }
+  },
+  {
+    path: '/employee/certificates',
+    name: 'EmployeeCertificates',
+    component: () => import('../views/Employee/EmployeeCertificates.vue'),
+    meta: { title: '我的证书' }
+  },
+  {
+    path: '/employee/plan',
+    name: 'EmployeePlan',
+    component: () => import('../views/Employee/EmployeePlan.vue'),
+    meta: { title: '学习计划' }
+  },
+  {
+    path: '/employee/exam-records',
+    name: 'EmployeeExamRecords',
+    component: () => import('../views/Employee/EmployeeExamRecords.vue'),
+    meta: { title: '考试记录' }
+  },
+  {
+    path: '/employee/favorites',
+    name: 'EmployeeFavorites',
+    component: () => import('../views/Employee/EmployeeFavorites.vue'),
+    meta: { title: '我的收藏' }
+  },
+  {
+    path: '/employee/settings',
+    name: 'EmployeeSettings',
+    component: () => import('../views/Employee/EmployeeSettings.vue'),
+    meta: { title: '设置' }
   }
 ]
 

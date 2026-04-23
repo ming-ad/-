@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -v http://localhost:3005/api/courses/list)",
+      "Bash(tasklist)",
+      "Bash(findstr java:*)",
+      "Bash(wmic process:*)",
+      "Bash(findstr spring:*)",
+      "Bash(taskkill /F /PID 17196)",
+      "Bash(taskkill -F -PID 17196)",
+      "Bash(curl -v http://localhost:3005/api/employees/list)",
+      "Bash(taskkill -F -IM node.exe)",
+      "Bash(npm run:*)",
+      "Bash(start chrome:*)",
+      "Bash(curl -v http://localhost:3000/)",
+      "Bash(start http://localhost:3000/)",
+      "Bash(start http://localhost:3000/stats/employees)",
+      "Bash(curl -X GET \"http://localhost:3000/stats/employees\")",
+      "Bash(start http://localhost:3001/courses)",
+      "Bash(start http://localhost:3001/stats/employees)",
+      "Bash(curl -X GET \"http://localhost:3001/stats/employees\")"
+    ]
+  }
+}

@@ -1,89 +1,85 @@
 <template>
   <div class="employee-list">
-    <van-nav-bar
-      title="员工管理"
-      left-text="返回"
-      left-arrow
-      @click-left="handleBack"
-    />
+    <!-- 高亮通栏顶导航 -->
+    <div class="top-nav">
+      <van-nav-bar
+        title="员工管理"
+        left-text="返回"
+        left-arrow
+        @click-left="handleBack"
+        background="transparent"
+        fixed
+        placeholder
+      />
+    </div>
 
     <!-- 搜索栏 -->
-    <van-search
-      v-model="searchKeyword"
-      placeholder="搜索员工姓名"
-      @search="handleSearch"
-      @clear="handleClear"
-      class="search-bar"
-    />
+    <div class="search-section">
+      <van-search
+        v-model="searchKeyword"
+        placeholder="搜索员工姓名"
+        @search="handleSearch"
+        @clear="handleClear"
+        class="search-bar"
+      />
+    </div>
 
     <!-- 加载状态 -->
-    <van-loading v-if="employeeStore.loading" type="spinner" size="32px">
-      加载中...
-    </van-loading>
+    <div v-if="employeeStore.loading" class="loading-container">
+      <van-loading type="spinner" size="32px">
+        加载中...
+      </van-loading>
+    </div>
 
     <!-- 错误提示 -->
-    <van-empty
-      v-else-if="employeeStore.error"
-      description="加载失败"
-    >
-      <van-button type="primary" size="small" @click="employeeStore.fetchEmployees">
-        重新加载
-      </van-button>
-    </van-empty>
+    <div v-else-if="employeeStore.error" class="error-container">
+      <van-empty description="加载失败">
+        <van-button type="primary" size="small" @click="employeeStore.fetchEmployees">
+          重新加载
+        </van-button>
+      </van-empty>
+    </div>
 
     <!-- 员工列表 -->
-    <div v-else-if="employeeStore.employees.length > 0" class="employee-grid">
-      <van-cell-group inset>
-        <van-cell
-          v-for="employee in employeeStore.employees"
-          :key="employee.id"
-          :title="employee.name"
-          :label="employee.department"
-          is-link
-          @click="navigateToDetail(employee.id)"
-        >
-          <template #right-icon>
-            <van-tag :type="employee.active ? 'success' : 'default'">
-              {{ employee.active ? '在职' : '离职' }}
-            </van-tag>
-          </template>
-          <template #extra>
-            <div class="employee-progress">
-              <van-progress
-                :percentage="employee.learningProgress || 0"
-                :stroke-width="4"
-              />
-            </div>
-          </template>
-        </van-cell>
-      </van-cell-group>
+    <div v-else-if="employeeStore.employees.length > 0" class="employee-container">
+      <div class="employee-grid">
+        <van-cell-group inset>
+          <div class="card-item" v-for="employee in employeeStore.employees" :key="employee.id">
+            <van-cell
+              :title="employee.name"
+              :label="employee.email"
+              is-link
+              @click="navigateToDetail(employee.id)"
+              class="card-content"
+            >
+              <template #right-icon>
+                <van-tag :type="employee.active ? 'success' : 'default'">
+                  {{ employee.active ? '上线' : '下线' }}
+                </van-tag>
+              </template>
+              <template #extra>
+                <div class="employee-progress">
+                  <van-progress
+                    :percentage="employee.learningProgress || 0"
+                    :stroke-width="4"
+                  />
+                </div>
+              </template>
+            </van-cell>
+          </div>
+        </van-cell-group>
+      </div>
     </div>
 
     <!-- 空状态 -->
-    <van-empty
-      v-else
-      description="暂无员工数据"
-    >
-      <van-button type="primary" size="small" @click="navigateToAdd">
-        添加员工
-      </van-button>
-    </van-empty>
+    <div v-else class="empty-container">
+      <van-empty description="暂无员工数据">
+        <van-button type="primary" size="small" @click="navigateToAdd">
+          添加员工
+        </van-button>
+      </van-empty>
+    </div>
 
-    <!-- 底部导航 -->
-    <van-tabbar v-model="activeTab" fixed>
-      <van-tabbar-item to="/employees" icon="people-o">
-        员工管理
-      </van-tabbar-item>
-      <van-tabbar-item to="/courses" icon="books-o">
-        课程管理
-      </van-tabbar-item>
-      <van-tabbar-item to="/stats/employees" icon="stats-o">
-        数据统计
-      </van-tabbar-item>
-      <van-tabbar-item to="/rank/employees" icon="rank-o">
-        排行榜
-      </van-tabbar-item>
-    </van-tabbar>
   </div>
 </template>
 
@@ -96,7 +92,6 @@ import { showToast } from 'vant'
 const router = useRouter()
 const employeeStore = useEmployeeStore()
 const searchKeyword = ref('')
-const activeTab = ref(0)
 
 onMounted(() => {
   employeeStore.fetchEmployees()
@@ -128,17 +123,82 @@ const navigateToAdd = () => {
 <style scoped>
 .employee-list {
   min-height: 100vh;
-  background-color: #f5f5f5;
+  background-color: #f8f9fa;
+  padding-top: 44px; /* 为导航栏预留空间 */
+}
+
+/* 高亮通栏顶导航 */
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* 搜索栏区域 */
+.search-section {
+  padding: 16px;
+  background-color: #f8f9fa;
 }
 
 .search-bar {
-  margin: 10px;
+  border-radius: 8px;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
+/* 加载状态容器 */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+/* 错误提示容器 */
+.error-container {
+  padding: 20px;
+}
+
+/* 空状态容器 */
+.empty-container {
+  padding: 20px;
+}
+
+/* 员工列表容器 */
+.employee-container {
+  padding: 0 16px 20px;
+}
+
+/* 白色圆角卡片布局 */
 .employee-grid {
-  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
+.card-item {
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.card-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.card-content {
+  background-color: #fff;
+  border-radius: 12px;
+}
+
+/* 员工进度条 */
 .employee-progress {
   margin-top: 8px;
 }

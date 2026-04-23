@@ -7,8 +7,7 @@ import {
   updateEmployee,
   deleteEmployee,
   getEmployeeStats,
-  getEmployeeRankings,
-  getDepartmentStats
+  getEmployeeRankings
 } from '../api/employee'
 
 export const useEmployeeStore = defineStore('employee', {
@@ -17,7 +16,6 @@ export const useEmployeeStore = defineStore('employee', {
     currentEmployee: null,
     stats: null,
     rankings: [],
-    departmentStats: {},
     loading: false,
     error: null
   }),
@@ -175,26 +173,10 @@ export const useEmployeeStore = defineStore('employee', {
       }
     },
 
-    async fetchDepartmentStats() {
-      this.loading = true
-      this.error = null
-      try {
-        const response = await getDepartmentStats()
-        if (response.data.code === 200) {
-          this.departmentStats = response.data.data
-        } else {
-          this.error = response.data.message
-        }
-      } catch (error) {
-        this.error = '获取部门统计数据失败'
-        console.error('Fetch department stats error:', error)
-      } finally {
-        this.loading = false
-      }
-    },
 
     clearError() {
       this.error = null
     }
+
   }
 })
